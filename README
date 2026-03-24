@@ -1,0 +1,50 @@
+Instructions
+
+Configurations
+Please update config.ts and .env with RPC and required keys.
+
+Installation
+Please run 'npm install' to install the required modules
+
+If ts-node command doesn't work try installing ts-node globally using: npm install -g ts-node or npm install ts-node -g
+
+Checklist Before Bundle
+Open menu using: ts-node main.ts
+1: Create new keypairs
+
+Buyer UI
+Complete each step one by one
+1: Create LookUpTables
+2: Extent LUT & Use Vanity If Want To.
+3: Simulate Buys, Set buy amount for each bundle wallet and Dev
+4: Distribute funds to each bundle wallet
+
+Menu
+If you want to sell before distribution you can use option 4 to sell a % or all.
+
+Distribution
+Make sure to add mint address first in .env
+To run the distribution please run this command: ts-node src/distro.ts
+Every time when running distribution make sure that distro folder is empty
+
+CONVERT KEYS
+This option is useful if you distributed to multiple wallets and you need Base58 format keys (Phantom Wallet Format) you can convert all keypairs into Base58 and save it in src/keys.txt file in just one click
+Command: ts-node src/keyConverter.ts
+
+Sell Distribution
+For selling distributed tokens please run this command: ts-node src/distroSell.ts
+
+Close Token Accounts - Claim 0.002 Each.
+First close token accounts, please run this command: ts-node src/burnClose.ts
+Run this command twice to make sure all token accounts are close correctly.
+
+Retrieve All the Sol Back
+This function is for retrieving sol from distro wallets, please run this command: ts-node src/claimSol.ts
+This will one by retrieve sol from all the distro wallets but make sure you close token accounts first.
+Also make sure to add DEV reclaim publickey, Wallet address in .env RECLAIM=HERE
+
+Type: s
+And choose from how many wallets you want to sell.
+
+TIPs
+Make sure to use minimum 0.001 for bundling and 0.0001 for other tasks, Use higher tips if transactions are failing alot.
